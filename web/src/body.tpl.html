@@ -1,145 +1,50 @@
-<header id="top">
-  <div class="langsw" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="mr">मराठी</button><button data-lang="hi">हिंदी</button></div>
-  <div class="hero">
-    <div>
-      <span class="eyebrow">✦ Avishkaar Hackathon 2026 · Team Hidden Heroes</span>
-      <h1 class="title" data-i18n="hero_title"></h1>
-      <span class="subline">Art Authenticity Intelligence</span>
-      <p class="tagline" data-i18n="hero_tag"></p>
-      <div class="chips"><span data-i18n="chip1"></span><span data-i18n="chip2"></span><span data-i18n="chip3"></span><span data-i18n="chip4"></span></div>
-      <div class="cta"><button class="btn gold" data-goto="check" data-i18n="cta_check"></button><button class="btn outline" data-goto="certify" data-i18n="cta_certify"></button></div>
+<a class="sr" href="#view">Skip to content</a>
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Srijan home"><img src="data:image/jpeg;base64,{MARK}" alt=""><span><b>SRIJAN</b><small data-i18n="brand_sub">Art Authenticity Intelligence</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#/" data-r="home" data-i18n="n_home">Home</a>
+      <a href="#/crafts" data-r="crafts" data-i18n="n_crafts">Explore Crafts</a>
+      <a href="#/verify" data-r="verify" data-i18n="n_verify">Verify Artwork</a>
+      <a href="#/artisans" data-r="artisans" data-i18n="n_artisans">Artisans</a>
+      <a href="#/passport" data-r="passport" data-i18n="n_passport">Product Passport</a>
+      <a href="#/about" data-r="about" data-i18n="n_about">About Us</a>
+      <a href="#/login" data-r="login" class="mlogin" data-i18n="n_login">Login / Register</a>
+    </nav>
+    <div class="navtools">
+      <select class="langsel" id="langSel" aria-label="Language">
+        <option value="en">EN</option><option value="mr">मराठी</option><option value="hi">हिंदी</option>
+      </select>
+      <span class="acct" id="acct"><a class="btn sm" href="#/login" data-i18n="n_login">Login / Register</a></span>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     </div>
-    <img class="hero-logo" src="data:image/jpeg;base64,{LOGO}" alt="Srijan — Art Authenticity Intelligence logo">
   </div>
-  <nav id="nav">
-    <button data-tab="dash" class="active" data-i18n="nav_dash"></button>
-    <button data-tab="check" data-i18n="nav_check"></button>
-    <button data-tab="artisans" data-i18n="nav_artisans"></button>
-    <button data-tab="artisan" data-i18n="nav_register"></button>
-    <button data-tab="certify" data-i18n="nav_certify"></button>
-    <button data-tab="verify" data-i18n="nav_verify"></button>
-    <button data-tab="reports" data-i18n="nav_reports"></button>
-  </nav>
 </header>
-
-<div class="demo-bar"><span id="modeText" data-i18n="demo_local"></span></div>
-
-<main id="app">
-  <section id="dash" class="tab active">
-    <div class="grid" id="stats"></div>
-    <div class="card" style="margin-top:18px">
-      <h2 data-i18n="dash_products"></h2>
-      <p class="sub" data-i18n="dash_products_sub"></p>
-      <div class="tablewrap"><table><thead><tr><th></th><th data-i18n="th_product"></th><th data-i18n="th_artisan"></th><th data-i18n="th_cert"></th><th data-i18n="th_qr"></th><th data-i18n="th_tag"></th></tr></thead>
-      <tbody id="products"></tbody></table></div>
-    </div>
-    <div class="card"><h2 data-i18n="try_title"></h2>
-      <ol class="sub" style="color:var(--ink2)"><li data-i18n="try_1"></li><li data-i18n="try_2"></li><li data-i18n="try_3"></li></ol>
-    </div>
-  </section>
-
-  <section id="check" class="tab">
-    <div class="card">
-      <h2 data-i18n="check_title"></h2>
-      <p class="sub" data-i18n="check_sub"></p>
-      <div class="drop" id="checkDrop" data-i18n="drop_check"></div>
-      <input type="file" id="checkFile" accept="image/*" hidden>
-      <div class="samples"><button class="btn ghost" id="sampleStolen" data-i18n="sample_stolen"></button><button class="btn ghost" id="sampleAI" data-i18n="sample_ai"></button></div>
-      <label data-i18n="claim_label"></label>
-      <select id="checkClaim"></select>
-      <button class="btn" id="checkBtn" data-i18n="analyse"></button>
-      <div id="modelProgress" class="sub"></div>
-      <div id="checkOut"></div>
-      <div id="reportBox"></div>
-    </div>
-  </section>
-
-  <section id="artisans" class="tab">
-    <div id="artisanList">
-      <div class="card"><h2 data-i18n="artisans_title"></h2><p class="sub" data-i18n="artisans_sub"></p>
-        <input id="artisanSearch" data-i18n-ph="artisan_search" style="margin-bottom:6px"></div>
-      <div class="agrid" id="artisanCards"></div>
-    </div>
-    <div id="artisanProfile" style="display:none"></div>
-  </section>
-
-  <section id="artisan" class="tab">
-    <div class="card">
-      <h2 data-i18n="reg_title"></h2>
-      <p class="sub" data-i18n="reg_sub"></p>
-      <label data-i18n="voice_lang"></label>
-      <select id="voiceLang"><option value="mr-IN">मराठी (Marathi)</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="en-IN">English (India)</option></select>
-      <div class="two">
-        <div><label><span data-i18n="f_name"></span> <button class="mic" data-for="aName" data-i18n="speak"></button></label><input id="aName" placeholder="e.g. Sunita Pawar"></div>
-        <div><label data-i18n="f_craft"></label><input id="aCraft" list="crafts" placeholder="e.g. Paithani weaving"></div>
+<div class="modebar" id="modebar" hidden></div>
+<main id="view" tabindex="-1"></main>
+<footer class="foot-main">
+  <div class="border-motif" style="margin:-64px 0 56px"></div>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#/"><img src="data:image/jpeg;base64,{MARK}" alt=""><span><b>SRIJAN</b><small data-i18n="brand_sub">Art Authenticity Intelligence</small></span></a>
+        <p data-i18n="f_desc">Srijan helps buyers check handmade claims and gives India’s artisans a verifiable identity for every creation they make.</p>
       </div>
-      <datalist id="crafts"><option>Paithani weaving</option><option>Warli painting</option><option>Kolhapuri chappal</option><option>Bidriware</option><option>Terracotta pottery</option><option>Bamboo craft</option><option>Himroo weaving</option></datalist>
-      <div class="two">
-        <div><label data-i18n="f_village"></label><input id="aVillage"></div>
-        <div><label data-i18n="f_district"></label><input id="aDistrict"></div>
-      </div>
-      <div class="two">
-        <div><label data-i18n="f_state"></label><input id="aState" value="Maharashtra"></div>
-        <div><label data-i18n="f_phone"></label><input id="aPhone" inputmode="tel"></div>
-      </div>
-      <label><span data-i18n="f_bio"></span> <button class="mic" data-for="aBio" data-i18n="speak"></button></label>
-      <textarea id="aBio"></textarea>
-      <button class="btn" id="artisanBtn" data-i18n="reg_btn"></button>
-      <div id="artisanOut"></div>
+      <div><h4 data-i18n="f_explore">Explore</h4>
+        <a href="#/crafts" data-i18n="n_crafts">Explore Crafts</a><a href="#/verify" data-i18n="n_verify">Verify Artwork</a>
+        <a href="#/artisans" data-i18n="n_artisans">Artisans</a><a href="#/passport" data-i18n="n_passport">Product Passport</a></div>
+      <div><h4 data-i18n="f_for">For artisans</h4>
+        <a href="#/register" data-i18n="n_register">Register as Artisan</a><a href="#/dashboard" data-i18n="n_dashboard">Artisan Dashboard</a>
+        <a href="#/admin" data-i18n="n_admin">Admin</a><a href="#/about" data-i18n="n_about">About Us</a></div>
+      <div><h4 data-i18n="f_contact">Contact</h4>
+        <a href="https://github.com/duparesujal558-ui/srijan" target="_blank" rel="noopener">GitHub · duparesujal558-ui/srijan ↗</a>
+        <p style="margin:10px 0 4px"><b style="color:var(--ivory)" data-i18n="f_team">Team Hidden Heroes</b></p>
+        <p style="margin:0">AVISHKAAR Season 4 – 2026</p></div>
     </div>
-  </section>
-
-  <section id="certify" class="tab">
-    <div class="card">
-      <h2 data-i18n="cert_title"></h2>
-      <p class="sub" data-i18n="cert_sub"></p>
-      <label data-i18n="f_artisan"></label><select id="pArtisan"></select>
-      <div class="two">
-        <div><label data-i18n="f_title"></label><input id="pTitle" placeholder="e.g. Silk Paithani saree, peacock motif"></div>
-        <div><label data-i18n="f_materials"></label><input id="pMaterials" placeholder="e.g. pure silk, zari"></div>
-      </div>
-      <label><span data-i18n="f_process"></span> <button class="mic" data-for="pProcess" data-i18n="speak"></button></label>
-      <textarea id="pProcess"></textarea>
-      <div class="two">
-        <div><label data-i18n="f_days"></label><input id="pDays" type="number" min="0" value="0"></div>
-        <div><label data-i18n="f_price"></label><input id="pPrice" type="number" min="0" value="0"></div>
-      </div>
-      <label data-i18n="f_photo"></label>
-      <div class="drop" id="certDrop" data-i18n="drop_cert"></div>
-      <input type="file" id="certFile" accept="image/*" hidden>
-      <label style="margin-top:18px" data-i18n="ev_title"></label>
-      <p class="sub" style="margin:0 0 10px" data-i18n="ev_sub"></p>
-      <div class="evgrid">
-        <div><div class="drop small" id="evRawDrop" data-i18n="ev_raw"></div><input type="file" id="evRaw" accept="image/*" hidden></div>
-        <div><div class="drop small" id="evWipDrop" data-i18n="ev_wip"></div><input type="file" id="evWip" accept="image/*" hidden></div>
-        <div><div class="drop small" id="evFinDrop" data-i18n="ev_fin"></div><input type="file" id="evFin" accept="image/*" hidden></div>
-      </div>
-      <button class="btn" id="certBtn" data-i18n="cert_btn"></button>
-      <div id="certOut"></div>
+    <div class="foot-bottom">
+      <span class="madeby"><span data-i18n="f_madeby">Made by</span> <b>Shubham Reddy and Team</b> · Team Hidden Heroes · AVISHKAAR Season 4 – 2026</span>
+      <span data-i18n="f_open">Free and open source · Your photos are checked inside your own browser</span>
     </div>
-  </section>
-
-  <section id="verify" class="tab">
-    <div class="card">
-      <h2 data-i18n="verify_title"></h2>
-      <p class="sub" data-i18n="verify_sub"></p>
-      <button class="btn gold" id="scanBtn" style="margin:0 0 14px" data-i18n="scan_btn"></button>
-      <div id="scanBox" style="display:none"><video id="scanVideo" playsinline muted></video><p class="sub" id="scanMsg" data-i18n="scan_hint"></p><button class="btn ghost" id="scanStop" style="margin-top:6px" data-i18n="scan_stop"></button></div>
-      <div class="two"><input id="vId" data-i18n-ph="verify_ph"><button class="btn" style="margin:0" id="vBtn" data-i18n="verify_btn"></button></div>
-      <div id="vOut"></div>
-    </div>
-  </section>
-
-  <section id="reports" class="tab">
-    <div class="card">
-      <h2 data-i18n="reports_title"></h2>
-      <p class="sub" data-i18n="reports_sub"></p>
-      <div class="rsum" id="reportSummary"></div>
-      <div class="tablewrap"><table><thead><tr><th data-i18n="th_listing"></th><th data-i18n="th_verdict"></th><th data-i18n="th_market"></th><th data-i18n="th_date"></th></tr></thead>
-      <tbody id="reportRows"></tbody></table></div>
-    </div>
-  </section>
-</main>
-
-<main id="verifyView" style="display:none"></main>
-<footer>Srijan · Built with free &amp; open-source tools · Team Hidden Heroes</footer>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
