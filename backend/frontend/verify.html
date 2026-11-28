@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify — Srijan</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  main{max-width:640px}
+  .hero img{width:100%;max-height:340px;object-fit:cover;border-radius:var(--r)}
+  .badge{font-size:26px;font-weight:700;margin:0}
+  dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:0}
+  dt{color:var(--muted);font-size:13px} dd{margin:0}
+</style>
+</head>
+<body>
+<header><div class="row"><div class="logo">🪔</div><div><h1>Srijan</h1><p>Buyer verification</p></div></div></header>
+<main><div id="out" class="card">Checking certificate…</div></main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const id = decodeURIComponent(location.pathname.split("/").pop());
+fetch("/api/certificates/" + encodeURIComponent(id)).then(async (r) => {
+  const d = await r.json();
+  const out = document.getElementById("out");
+  if (!r.ok) {
+    out.outerHTML = `<div class="verdict v-bad"><p class="badge">⛔ Not a registered product</p>
+      Certificate <code>${esc(id)}</code> does not exist. This item may be a counterfeit — do not trust "handmade" claims without a valid Srijan certificate.</div>`;
+    return;
+  }
+  const a = d.artisan, p = d.product;
+  const ok = d.authentic;
+  out.outerHTML = `
+  <div class="verdict ${ok ? "v-ok" : "v-bad"}">
+    <p class="badge">${ok ? "✅ Genuine handmade product" : "⛔ Certificate INVALID"}</p>
+    ${ok ? "Digital signature verified · record untampered" : "The signature or record does not match — treat as counterfeit."}
+    ${d.warning ? `<div style="margin-top:6px">⚠️ ${esc(d.warning)}</div>` : ""}
+  </div>
+  <div class="card hero" style="margin-top:16px">
+    <img src="${esc(d.image_url)}" alt="original product photo">
+    <h2 style="margin-top:14px">${esc(p.title)}</h2>
+    <p class="sub">Original photo registered by the artisan — compare it with the item in your hand.</p>
+    <dl>
+      <dt>Craft</dt><dd>${esc(p.craft)}</dd>
+      <dt>Materials</dt><dd>${esc(p.materials || "—")}</dd>
+      <dt>Made in</dt><dd>${esc(p.days_to_make || "—")} days</dd>
+      <dt>How it's made</dt><dd>${esc(p.making_process || "—")}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h2>👩‍🎨 ${esc(a.name)}</h2>
+    <p class="sub">${esc([a.village, a.district, a.state].filter(Boolean).join(", "))}</p>
+    <p>${esc(a.bio || "")}</p>
+    <span class="pill">${esc(a.craft)}</span><span class="pill">Artisan ID ${esc(a.id)}</span>
+  </div>
+  <div class="card">
+    <h2>Certificate</h2>
+    <dl>
+      <dt>ID</dt><dd><code>${esc(d.certificate.id)}</code></dd>
+      <dt>Issued</dt><dd>${esc(new Date(d.certificate.issued_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }))}</dd>
+      <dt>Times verified</dt><dd>${d.certificate.scans}</dd>
+      <dt>Signature</dt><dd><code>${esc(d.certificate.signature.slice(0, 40))}…</code></dd>
+      <dt>Photo fingerprint</dt><dd><code>${esc(d.payload.img_sha256.slice(0, 24))}…</code></dd>
+    </dl>
+  </div>`;
+}).catch(() => { document.getElementById("out").textContent = "Could not reach the verification server."; });
+</script>
+</body>
+</html>

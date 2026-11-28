@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Srijan — Proof of Genuine Artisan Craft</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="row">
+    <div class="logo">🪔</div>
+    <div>
+      <h1>Srijan</h1>
+      <p>Proof of genuine artisan craft — AI fake detection + tamper-proof certificates</p>
+    </div>
+  </div>
+  <nav>
+    <button data-tab="dash" class="active">Dashboard</button>
+    <button data-tab="check">🔍 Check a listing</button>
+    <button data-tab="artisan">👩‍🎨 Register artisan</button>
+    <button data-tab="certify">📜 Certify product</button>
+    <button data-tab="verify">✅ Verify certificate</button>
+  </nav>
+</header>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="dash" class="tab active">
+    <div class="grid" id="stats"></div>
+    <div class="card" style="margin-top:18px">
+      <h2>Certified products</h2>
+      <p class="sub">Every product below carries a digitally signed QR certificate tied to its original photo.</p>
+      <table><thead><tr><th></th><th>Product</th><th>Artisan</th><th>Certificate</th><th>Scans</th></tr></thead>
+      <tbody id="products"></tbody></table>
+    </div>
+    <div class="card"><h2>System status</h2><div id="health" class="sub"></div></div>
+  </section>
+
+  <!-- CHECK -->
+  <section id="check" class="tab">
+    <div class="card">
+      <h2>Check a product listing</h2>
+      <p class="sub">Upload a photo from any online listing. Three layers check it: AI model, file forensics, and our registry of genuine artisan photos.</p>
+      <div class="drop" id="checkDrop">Click or drop a product photo here</div>
+      <input type="file" id="checkFile" accept="image/*" hidden>
+      <label>Seller claims to be (optional)</label>
+      <select id="checkClaim"><option value="">— unknown seller —</option></select>
+      <button class="btn" id="checkBtn">Analyse listing</button>
+      <div id="checkOut"></div>
+    </div>
+  </section>
+
+  <!-- ARTISAN -->
+  <section id="artisan" class="tab">
+    <div class="card">
+      <h2>Register an artisan</h2>
+      <p class="sub">Artisans can speak instead of typing — choose a language and tap 🎤.</p>
+      <label>Voice language</label>
+      <select id="voiceLang"><option value="mr-IN">मराठी (Marathi)</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="en-IN">English (India)</option></select>
+      <div class="two">
+        <div><label>Full name <button class="mic" data-for="aName">🎤 speak</button></label><input id="aName" placeholder="e.g. Sunita Pawar"></div>
+        <div><label>Craft</label><input id="aCraft" list="crafts" placeholder="e.g. Paithani weaving"></div>
+      </div>
+      <datalist id="crafts"><option>Paithani weaving</option><option>Warli painting</option><option>Kolhapuri chappal</option><option>Bidriware</option><option>Terracotta pottery</option><option>Bamboo craft</option><option>Himroo weaving</option></datalist>
+      <div class="two">
+        <div><label>Village / town</label><input id="aVillage"></div>
+        <div><label>District</label><input id="aDistrict"></div>
+      </div>
+      <div class="two">
+        <div><label>State</label><input id="aState" value="Maharashtra"></div>
+        <div><label>Phone</label><input id="aPhone" inputmode="tel"></div>
+      </div>
+      <label>About the artisan <button class="mic" data-for="aBio">🎤 speak</button></label>
+      <textarea id="aBio" placeholder="Family tradition, years of experience…"></textarea>
+      <button class="btn" id="artisanBtn">Register artisan</button>
+      <div id="artisanOut"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFY -->
+  <section id="certify" class="tab">
+    <div class="card">
+      <h2>Certify a handmade product</h2>
+      <p class="sub">The original photo is screened, fingerprinted and sealed into a digitally signed certificate.</p>
+      <label>Artisan</label><select id="pArtisan"></select>
+      <div class="two">
+        <div><label>Product title</label><input id="pTitle" placeholder="e.g. Silk Paithani saree, peacock motif"></div>
+        <div><label>Materials</label><input id="pMaterials" placeholder="e.g. pure silk, zari"></div>
+      </div>
+      <label>How it was made <button class="mic" data-for="pProcess">🎤 speak</button></label>
+      <textarea id="pProcess" placeholder="Steps, tools, time taken…"></textarea>
+      <div class="two">
+        <div><label>Days to make</label><input id="pDays" type="number" min="0" value="0"></div>
+        <div><label>Price (₹)</label><input id="pPrice" type="number" min="0" value="0"></div>
+      </div>
+      <label>Original product photo</label>
+      <div class="drop" id="certDrop">Click or drop the artisan's own photo</div>
+      <input type="file" id="certFile" accept="image/*" hidden>
+      <button class="btn" id="certBtn">Issue certificate</button>
+      <div id="certOut"></div>
+    </div>
+  </section>
+
+  <!-- VERIFY -->
+  <section id="verify" class="tab">
+    <div class="card">
+      <h2>Verify a certificate</h2>
+      <p class="sub">Buyers scan the QR on the product tag — or type the certificate ID here.</p>
+      <div class="two"><input id="vId" placeholder="SRJ-XXXXXXXX"><button class="btn" style="margin:0" id="vBtn">Verify</button></div>
+    </div>
+  </section>
+</main>
+<footer>Srijan · Built with free & open-source tools · Team Hidden Heroes</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
