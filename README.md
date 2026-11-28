@@ -83,7 +83,7 @@ Demo data: `python scripts/make_demo_images.py && python scripts/seed_demo.py`
 ## Team Hidden Heroes
 | Name | Role |
 |---|---|
-| Gayatri Kapase | Team Lead · AI / ML |
+| Gayatri Kapse | Team Lead · AI / ML |
 | Shubham Reddy | Full-stack & Firebase |
 | Sujal Dupare | UI / UX, Languages & Field Pilot |
 
