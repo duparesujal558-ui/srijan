@@ -74,9 +74,9 @@ Demo data: `python scripts/make_demo_images.py && python scripts/seed_demo.py`
 ## Team Hidden Heroes
 | Name | Role |
 |---|---|
-| [Member 1] | Team Lead · AI / ML |
-| [Member 2] | Full-stack & Firebase |
-| [Member 3] | UI / UX, Languages & Field Pilot |
+| [Gaytri Kapase] | Team Lead · AI / ML |
+| [Shubham Reddy] | Full-stack & Firebase |
+| [Sujal Dupare] | UI / UX, Languages & Field Pilot |
 
 ## License
 MIT. See [LICENSE](LICENSE). Bundled: qrcode-generator (MIT, Kazuhiko Arase).
