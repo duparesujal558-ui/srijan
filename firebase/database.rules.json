@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "srijan": {
+      ".read": true,
+      "artisans": {
+        "$id": {
+          ".write": "!data.exists() && newData.hasChildren(['id', 'name', 'craft']) && newData.child('id').val() === $id"
+        }
+      },
+      "products": {
+        "$id": {
+          ".write": "!data.exists() && newData.hasChildren(['id', 'artisan_id', 'title', 'image', 'cert_id']) && newData.child('id').val() === $id && newData.child('image').val().length < 400000",
+          "evidence": {
+            "$i": {
+              "image": {
+                ".validate": "newData.isString() && newData.val().length < 200000"
+              },
+              "stage": {
+                ".validate": "newData.isString() && newData.val().length < 10"
+              }
+            }
+          }
+        }
+      },
+      "certs": {
+        "$id": {
+          ".write": "!data.exists() && newData.hasChildren(['id', 'payload', 'sig', 'pub', 'alg']) && newData.child('id').val() === $id"
+        }
+      },
+      "reports": {
+        "$id": {
+          ".write": "!data.exists() && newData.hasChildren(['id', 'verdict', 'created_at']) && newData.child('id').val() === $id"
+        }
+      },
+      "checks": {
+        "$id": {
+          ".write": "!data.exists() && newData.isString() && newData.val().length < 30"
+        }
+      },
+      "scans": {
+        "$id": {
+          ".write": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
+        }
+      }
+    }
+  }
+}
