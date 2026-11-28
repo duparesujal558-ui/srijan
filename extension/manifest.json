@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Srijan Listing Checker",
+  "version": "1.0",
+  "description": "Right-click any product photo on a shopping site to check whether it is AI-generated or a stolen artisan photo.",
+  "permissions": ["contextMenus", "storage", "notifications"],
+  "host_permissions": ["http://localhost:8000/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Srijan" }
+}
